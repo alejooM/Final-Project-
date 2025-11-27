@@ -1,0 +1,251 @@
+.page {
+  padding: 4rem 1.5rem;
+  min-height: 80vh;
+}
+
+.container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.title {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  margin-bottom: 1rem;
+  text-align: center;
+  color: var(--color-text-primary);
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 1.1rem;
+  color: var(--color-text-secondary);
+  opacity: 0.8;
+  margin-bottom: 3rem;
+}
+
+.form {
+  background-color: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(0, 255, 127, 0.2);
+  border-radius: 8px;
+  padding: 2rem;
+}
+
+.formGroup {
+  margin-bottom: 1.5rem;
+}
+
+.formGroup label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--color-text-primary);
+  font-weight: 500;
+}
+
+.required {
+  color: var(--color-accent);
+}
+
+.formGroup input[type="text"],
+.formGroup input[type="email"],
+.formGroup input[type="tel"],
+.formGroup select,
+.formGroup textarea {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: var(--color-bg);
+  border: 1px solid rgba(0, 255, 127, 0.3);
+  border-radius: 4px;
+  color: var(--color-text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 0.2s;
+}
+
+.formGroup input:focus,
+.formGroup select:focus,
+.formGroup textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(0, 255, 127, 0.2);
+}
+
+.inputError {
+  border-color: #ff4444 !important;
+}
+
+.error {
+  display: block;
+  color: #ff4444;
+  font-size: 0.9rem;
+  margin-top: 0.25rem;
+}
+
+.checkboxLabel {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  cursor: pointer;
+  font-weight: normal;
+}
+
+.checkboxLabel input[type="checkbox"] {
+  margin-top: 0.25rem;
+  width: auto;
+  cursor: pointer;
+}
+
+.checkboxError {
+  outline: 2px solid #ff4444;
+  outline-offset: 2px;
+}
+
+.fileName {
+  display: block;
+  margin-top: 0.5rem;
+  color: var(--color-accent);
+  font-size: 0.9rem;
+}
+
+.link {
+  color: var(--color-accent);
+  text-decoration: underline;
+}
+
+.link:hover {
+  opacity: 0.8;
+}
+
+.submitButton {
+  width: 100%;
+  padding: 1rem 2rem;
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  border: 2px solid var(--color-accent);
+  border-radius: 4px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 1rem;
+}
+
+.submitButton:hover:not(:disabled) {
+  background-color: transparent;
+  color: var(--color-accent);
+  box-shadow: 0 0 15px rgba(0, 255, 127, 0.4);
+}
+
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.modalOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+.modal {
+  background-color: var(--color-bg);
+  border: 2px solid var(--color-accent);
+  border-radius: 8px;
+  padding: 2rem;
+  max-width: 600px;
+  width: 100%;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modalClose {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  color: var(--color-text-primary);
+  font-size: 2rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s;
+}
+
+.modalClose:hover {
+  color: var(--color-accent);
+}
+
+.modal h2 {
+  color: var(--color-accent);
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+}
+
+.modalContent h3 {
+  color: var(--color-text-primary);
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.modalContent ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1.5rem;
+  color: var(--color-text-secondary);
+  line-height: 1.8;
+}
+
+.modalContent li {
+  margin-bottom: 0.5rem;
+}
+
+.modalNote {
+  color: var(--color-text-secondary);
+  opacity: 0.8;
+  font-style: italic;
+  margin-top: 1rem;
+}
+
+.modalButton {
+  width: 100%;
+  padding: 0.75rem 2rem;
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  border: 2px solid var(--color-accent);
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  margin-top: 1.5rem;
+}
+
+.modalButton:hover {
+  background-color: transparent;
+  color: var(--color-accent);
+  box-shadow: 0 0 10px rgba(0, 255, 127, 0.3);
+}
+
+@media (max-width: 768px) {
+  .form {
+    padding: 1.5rem;
+  }
+
+  .page {
+    padding: 2rem 1rem;
+  }
+}
+

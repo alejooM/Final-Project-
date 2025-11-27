@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Solicita un presupuesto para servicios de pentesting autorizado. Formulario de contacto completo.">
+  <title>Solicitar Pentest — CornerSec</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="header" role="banner">
+    <div class="header-container">
+      <a href="index.html" class="logo-link" aria-label="CornerSec - Inicio">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CornerSec Logo">
+          <path d="M20 5L8 10V20C8 26.5 14 32 20 35C26 32 32 26.5 32 20V10L20 5Z" stroke="#00ff7f" stroke-width="2" fill="none"/>
+          <path d="M15 20L18 23L15 26M22 26H26" stroke="#00ff7f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="20" y="28" font-size="10" fill="#00ff7f" text-anchor="middle" font-family="monospace" font-weight="bold">CS</text>
+        </svg>
+      </a>
+      
+      <nav class="nav" role="navigation" aria-label="Navegación principal">
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        
+        <ul id="main-menu" class="menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="cursos.html">Cursos</a></li>
+          <li><a href="labs.html">Labs</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="login.html" class="login-link">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page">
+      <div class="form-container">
+        <h1 class="page-title">Solicitar Pentest</h1>
+        <p class="page-subtitle">
+          Completa el formulario para solicitar un presupuesto. Todos los servicios requieren autorización expresa.
+        </p>
+
+        <form id="contact-form" class="form" novalidate>
+          <div class="form-group">
+            <label for="nombre">
+              Nombre completo <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              id="nombre"
+              name="nombre"
+              required
+            />
+            <span class="error-message" id="nombre-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="empresa">
+              Empresa <span class="required">*</span>
+            </label>
+            <input
+              type="text"
+              id="empresa"
+              name="empresa"
+              required
+            />
+            <span class="error-message" id="empresa-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="email">
+              Email <span class="required">*</span>
+            </label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+            />
+            <span class="error-message" id="email-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="telefono">Teléfono (opcional)</label>
+            <input
+              type="tel"
+              id="telefono"
+              name="telefono"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="tipoServicio">
+              Tipo de servicio <span class="required">*</span>
+            </label>
+            <select id="tipoServicio" name="tipoServicio" required>
+              <option value="">Selecciona un servicio</option>
+              <option value="pentest-web">Pentest Web</option>
+              <option value="pentest-infra">Pentest Infraestructura</option>
+              <option value="auditoria">Auditoría de Seguridad</option>
+              <option value="formacion">Formación</option>
+              <option value="otro">Otro</option>
+            </select>
+            <span class="error-message" id="tipoServicio-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="alcance">
+              Alcance propuesto <span class="required">*</span>
+            </label>
+            <textarea
+              id="alcance"
+              name="alcance"
+              rows="5"
+              required
+              placeholder="Describe los sistemas, aplicaciones o infraestructura que deseas que sean evaluados..."
+            ></textarea>
+            <span class="error-message" id="alcance-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="file">
+              Documento de autorización (PDF/DOC) - Opcional
+            </label>
+            <input
+              type="file"
+              id="file"
+              name="file"
+              accept=".pdf,.doc,.docx"
+            />
+            <span class="error-message" id="file-error"></span>
+            <span id="file-name" class="file-name"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input
+                type="checkbox"
+                id="autorizacion"
+                name="autorizacion"
+                required
+              />
+              <span>
+                Declaro que tengo autorización para solicitar pruebas sobre los sistemas indicados
+                <span class="required">*</span>
+              </span>
+            </label>
+            <span class="error-message" id="autorizacion-error"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="checkbox-label">
+              <input
+                type="checkbox"
+                id="terminos"
+                name="terminos"
+                required
+              />
+              <span>
+                Acepto los <a href="terminos.html" target="_blank" class="link">Términos y Condiciones</a>
+                <span class="required">*</span>
+              </span>
+            </label>
+            <span class="error-message" id="terminos-error"></span>
+          </div>
+
+          <button type="submit" class="submit-button" id="submit-btn">
+            Enviar solicitud
+          </button>
+        </form>
+
+        <div id="modal-overlay" class="modal-overlay">
+          <div class="modal">
+            <button class="modal-close" id="modal-close" aria-label="Cerrar">×</button>
+            <h2>¡Solicitud enviada!</h2>
+            <div class="modal-content">
+              <h3>Próximos pasos:</h3>
+              <ol>
+                <li>Revisaremos tu solicitud en un plazo de 24-48 horas</li>
+                <li>Te enviaremos un NDA para firmar</li>
+                <li>Definiremos el alcance y presupuesto</li>
+                <li>Tras el pago inicial, comenzaremos las pruebas autorizadas</li>
+                <li>Agendaremos una reunión de cierre para presentar resultados</li>
+              </ol>
+              <p class="modal-note">
+                Te contactaremos pronto al email proporcionado.
+              </p>
+            </div>
+            <button class="modal-button" id="modal-button">
+              Entendido
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>CornerSec</h3>
+          <p>
+            Formación y servicios de seguridad informática. Solo realizamos pruebas con autorización expresa.
+          </p>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Enlaces</h4>
+          <ul>
+            <li><a href="cursos.html">Cursos</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="politica-privacidad.html">Política de privacidad</a></li>
+            <li><a href="aviso-legal.html">Aviso legal</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-contact">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="mailto:contacto@cornersec.com" aria-label="Email">contacto@cornersec.com</a></li>
+            <li><a href="https://linkedin.com/company/cornersec" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a></li>
+            <li><a href="https://t.me/cornersec" target="_blank" rel="noopener noreferrer" aria-label="Telegram">Telegram</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-legal">
+        <p>
+          No realizamos actividades ilegales. Todos los servicios se realizan con contrato y alcance definido.
+        </p>
+        <p class="footer-copyright">
+          © 2024 CornerSec. Todos los derechos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/menu.js"></script>
+  <script src="js/contact-form.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dashboard de CornerSec - Área privada">
+  <title>Dashboard — CornerSec</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="header" role="banner">
+    <div class="header-container">
+      <a href="index.html" class="logo-link" aria-label="CornerSec - Inicio">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CornerSec Logo">
+          <path d="M20 5L8 10V20C8 26.5 14 32 20 35C26 32 32 26.5 32 20V10L20 5Z" stroke="#00ff7f" stroke-width="2" fill="none"/>
+          <path d="M15 20L18 23L15 26M22 26H26" stroke="#00ff7f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="20" y="28" font-size="10" fill="#00ff7f" text-anchor="middle" font-family="monospace" font-weight="bold">CS</text>
+        </svg>
+      </a>
+      
+      <nav class="nav" role="navigation" aria-label="Navegación principal">
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        
+        <ul id="main-menu" class="menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="cursos.html">Cursos</a></li>
+          <li><a href="labs.html">Labs</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="dashboard.html" class="login-link">Dashboard</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page">
+      <div class="container">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;">
+          <h1 class="page-title" style="margin-bottom: 0;">Dashboard</h1>
+          <button id="logout-btn" class="cta-button" style="width: auto; padding: 0.75rem 1.5rem; background-color: transparent; color: var(--color-accent); border: 1px solid var(--color-accent);">
+            Cerrar sesión
+          </button>
+        </div>
+
+        <div id="welcome-box" class="note-box" style="margin-bottom: 3rem; padding: 1rem; background-color: rgba(0, 255, 127, 0.1); border: 1px solid rgba(0, 255, 127, 0.3); border-radius: 8px; color: var(--color-text-primary);">
+          <p>Bienvenido, <strong id="user-name" style="color: var(--color-accent);"></strong></p>
+        </div>
+
+        <div class="dashboard-sections">
+          <section class="content-section">
+            <h2 class="section-title">Cursos comprados</h2>
+            <div id="courses-list">
+              <div class="empty-state" style="text-align: center; padding: 3rem 2rem; color: var(--color-text-secondary); opacity: 0.8;">
+                <p>No tienes cursos comprados aún.</p>
+                <a href="cursos.html" class="link" style="margin-top: 1rem; display: inline-block;">Explorar cursos →</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="content-section">
+            <h2 class="section-title">Solicitudes de pentest</h2>
+            <div id="requests-list">
+              <!-- Se llenará con JavaScript -->
+            </div>
+          </section>
+
+          <section class="content-section">
+            <h2 class="section-title">Facturas</h2>
+            <div id="invoices-list">
+              <div class="empty-state" style="text-align: center; padding: 3rem 2rem; color: var(--color-text-secondary); opacity: 0.8;">
+                <p>No tienes facturas disponibles.</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="content-section">
+            <h2 class="section-title">Configuración de perfil</h2>
+            <div class="profile-settings">
+              <div class="setting-item" style="display: flex; justify-content: space-between; align-items: center; padding: 1.5rem; background-color: var(--color-bg); border: 1px solid rgba(0, 255, 127, 0.2); border-radius: 8px; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                  <h3 style="color: var(--color-text-primary); margin-bottom: 0.5rem; font-size: 1.1rem;">Autenticación de dos factores (2FA)</h3>
+                  <p style="color: var(--color-text-secondary); opacity: 0.8; font-size: 0.9rem;">Añade una capa extra de seguridad a tu cuenta</p>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="two-factor-toggle">
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+              <div id="two-factor-note" style="display: none; margin-top: 1rem; padding: 1rem; background-color: rgba(0, 255, 127, 0.1); border: 1px solid rgba(0, 255, 127, 0.3); border-radius: 4px; font-size: 0.9rem; color: var(--color-text-secondary);">
+                <p><strong style="color: var(--color-accent);">Nota:</strong> En producción, esto activaría la configuración de 2FA mediante TOTP (Google Authenticator, Authy, etc.) o SMS.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>CornerSec</h3>
+          <p>
+            Formación y servicios de seguridad informática. Solo realizamos pruebas con autorización expresa.
+          </p>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Enlaces</h4>
+          <ul>
+            <li><a href="cursos.html">Cursos</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="politica-privacidad.html">Política de privacidad</a></li>
+            <li><a href="aviso-legal.html">Aviso legal</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-contact">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="mailto:contacto@cornersec.com" aria-label="Email">contacto@cornersec.com</a></li>
+            <li><a href="https://linkedin.com/company/cornersec" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a></li>
+            <li><a href="https://t.me/cornersec" target="_blank" rel="noopener noreferrer" aria-label="Telegram">Telegram</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-legal">
+        <p>
+          No realizamos actividades ilegales. Todos los servicios se realizan con contrato y alcance definido.
+        </p>
+        <p class="footer-copyright">
+          © 2024 CornerSec. Todos los derechos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/menu.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
+
+

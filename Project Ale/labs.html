@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Laboratorios controlados y recursos para practicar ethical hacking de forma segura y legal.">
+  <title>Labs y Dojo — CornerSec</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="header" role="banner">
+    <div class="header-container">
+      <a href="index.html" class="logo-link" aria-label="CornerSec - Inicio">
+        <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CornerSec Logo">
+          <path d="M20 5L8 10V20C8 26.5 14 32 20 35C26 32 32 26.5 32 20V10L20 5Z" stroke="#00ff7f" stroke-width="2" fill="none"/>
+          <path d="M15 20L18 23L15 26M22 26H26" stroke="#00ff7f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="20" y="28" font-size="10" fill="#00ff7f" text-anchor="middle" font-family="monospace" font-weight="bold">CS</text>
+        </svg>
+      </a>
+      
+      <nav class="nav" role="navigation" aria-label="Navegación principal">
+        <button class="menu-toggle" aria-expanded="false" aria-controls="main-menu" aria-label="Toggle menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        
+        <ul id="main-menu" class="menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="cursos.html">Cursos</a></li>
+          <li><a href="labs.html">Labs</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="login.html" class="login-link">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="page">
+      <div class="container">
+        <h1 class="page-title">Labs / Dojo</h1>
+        <p class="page-subtitle">
+          Practica ethical hacking en entornos controlados y seguros
+        </p>
+
+        <section class="content-section">
+          <h2 class="section-title">Configurar tu laboratorio local</h2>
+          <p class="section-text">
+            Aprende a montar tu propio laboratorio de seguridad usando Docker y máquinas virtuales. 
+            Todos los ejercicios se realizan en entornos aislados y controlados.
+          </p>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>Configuración básica con Docker</span>
+            </div>
+            <pre class="code"><code># Crear red aislada para el laboratorio
+docker network create --subnet=172.20.0.0/16 lab-network
+
+# Ejecutar contenedor de práctica (ejemplo)
+docker run -d --name lab-container \
+  --network lab-network \
+  -p 8080:80 \
+  vulnerables/web-dvwa
+
+# Verificar que el contenedor está corriendo
+docker ps
+
+# Acceder al laboratorio
+# http://localhost:8080</code></pre>
+          </div>
+
+          <div class="warning-box">
+            <strong>⚠️ Importante:</strong> Estos comandos son solo para configurar entornos de práctica locales. 
+            Nunca ejecutes exploits en sistemas reales sin autorización expresa.
+          </div>
+        </section>
+
+        <section class="content-section">
+          <h2 class="section-title">Recursos públicos recomendados</h2>
+          <p class="section-text">
+            Plataformas legítimas donde puedes practicar ethical hacking de forma segura:
+          </p>
+
+          <div class="resource-grid">
+            <div class="resource-card">
+              <h3>VulnHub</h3>
+              <p>Máquinas virtuales vulnerables diseñadas para prácticas legales en entornos controlados.</p>
+              <a href="https://www.vulnhub.com" target="_blank" rel="noopener noreferrer" class="resource-link">
+                Visitar VulnHub →
+              </a>
+            </div>
+
+            <div class="resource-card">
+              <h3>TryHackMe</h3>
+              <p>Plataforma de aprendizaje con laboratorios interactivos y guiados en entornos seguros.</p>
+              <a href="https://tryhackme.com" target="_blank" rel="noopener noreferrer" class="resource-link">
+                Visitar TryHackMe →
+              </a>
+            </div>
+
+            <div class="resource-card">
+              <h3>CTFd</h3>
+              <p>Plataforma open-source para crear y gestionar competiciones CTF en entornos controlados.</p>
+              <a href="https://ctfd.io" target="_blank" rel="noopener noreferrer" class="resource-link">
+                Visitar CTFd →
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <h2 class="section-title">Retos y VMs simuladas</h2>
+          <p class="section-text">
+            Próximamente: área de retos personalizados y máquinas virtuales simuladas. 
+            Esta sección se integrará con CTFd para ofrecer una experiencia completa de aprendizaje.
+          </p>
+          <div class="placeholder-box">
+            <p>🚧 En desarrollo</p>
+            <p class="placeholder-note">
+              Estamos trabajando en integrar una plataforma de retos donde podrás practicar 
+              en entornos controlados y seguros.
+            </p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    <div class="footer-container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h3>CornerSec</h3>
+          <p>
+            Formación y servicios de seguridad informática. Solo realizamos pruebas con autorización expresa.
+          </p>
+        </div>
+        
+        <div class="footer-links">
+          <h4>Enlaces</h4>
+          <ul>
+            <li><a href="cursos.html">Cursos</a></li>
+            <li><a href="servicios.html">Servicios</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="politica-privacidad.html">Política de privacidad</a></li>
+            <li><a href="aviso-legal.html">Aviso legal</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-contact">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="mailto:contacto@cornersec.com" aria-label="Email">contacto@cornersec.com</a></li>
+            <li><a href="https://linkedin.com/company/cornersec" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">LinkedIn</a></li>
+            <li><a href="https://t.me/cornersec" target="_blank" rel="noopener noreferrer" aria-label="Telegram">Telegram</a></li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="footer-legal">
+        <p>
+          No realizamos actividades ilegales. Todos los servicios se realizan con contrato y alcance definido.
+        </p>
+        <p class="footer-copyright">
+          © 2024 CornerSec. Todos los derechos reservados.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/menu.js"></script>
+</body>
+</html>
+

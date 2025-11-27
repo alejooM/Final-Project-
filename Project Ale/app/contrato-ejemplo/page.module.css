@@ -1,0 +1,172 @@
+.page {
+  padding: 4rem 1.5rem;
+  min-height: 80vh;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.title {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  color: var(--color-text-primary);
+}
+
+.downloadButton {
+  padding: 0.75rem 1.5rem;
+  background-color: var(--color-accent);
+  color: var(--color-bg);
+  border: 2px solid var(--color-accent);
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.downloadButton:hover {
+  background-color: transparent;
+  color: var(--color-accent);
+  box-shadow: 0 0 10px rgba(0, 255, 127, 0.3);
+}
+
+.warning {
+  background-color: rgba(255, 193, 7, 0.1);
+  border: 1px solid rgba(255, 193, 7, 0.5);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.warning p {
+  color: var(--color-text-primary);
+  line-height: 1.6;
+}
+
+.warning strong {
+  color: #ffc107;
+}
+
+.contract {
+  background-color: var(--color-card-bg);
+  color: var(--color-bg);
+  padding: 3rem;
+  border-radius: 8px;
+  border: 1px solid var(--color-card-border);
+  line-height: 1.8;
+}
+
+.contract h2 {
+  color: var(--color-accent);
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.contract section {
+  margin-bottom: 2.5rem;
+  page-break-inside: avoid;
+}
+
+.contract h3 {
+  color: var(--color-accent);
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  margin-top: 2rem;
+}
+
+.contract p {
+  margin-bottom: 1rem;
+  color: var(--color-bg);
+  opacity: 0.9;
+}
+
+.contract ul {
+  margin-left: 2rem;
+  margin-bottom: 1rem;
+}
+
+.contract li {
+  margin-bottom: 0.5rem;
+  color: var(--color-bg);
+  opacity: 0.9;
+}
+
+.contract strong {
+  color: var(--color-bg);
+  font-weight: 700;
+}
+
+.signatures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 2px solid rgba(0, 255, 127, 0.3);
+}
+
+.signatures div {
+  color: var(--color-bg);
+}
+
+.signatures p {
+  margin-bottom: 0.75rem;
+}
+
+.legalNote {
+  background-color: rgba(0, 255, 127, 0.1);
+  border: 1px solid var(--color-accent);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-top: 3rem;
+}
+
+.legalNote p {
+  color: var(--color-bg);
+  font-style: italic;
+}
+
+.legalNote strong {
+  color: var(--color-accent);
+}
+
+@media (max-width: 768px) {
+  .contract {
+    padding: 2rem 1.5rem;
+  }
+
+  .page {
+    padding: 2rem 1rem;
+  }
+
+  .signatures {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .header {
+    display: none;
+  }
+
+  .warning {
+    display: none;
+  }
+
+  .contract {
+    border: none;
+    padding: 0;
+  }
+}
+
